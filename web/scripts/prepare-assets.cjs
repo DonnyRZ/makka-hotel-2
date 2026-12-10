@@ -4,6 +4,7 @@ const project=path.resolve(__dirname,'../..');
 const out=path.resolve(__dirname,'../public/images');
 const photos={
  'facade':'Hero Section/01-fasad-hotel-4k.jpg',
+ 'facade-starry-night':'Profile Section/facade-starry-night-4k.jpg',
  'hero-room':'Hero Section/02-kamar-4k.jpg',
  'dining':'Cafe and Dining/Saji Nusantara/03-dining-4k.jpg',
  'rooftop':'Cafe and Dining/7oz Espresso/04-seven-oz-espresso-rooftop-4k.jpg',

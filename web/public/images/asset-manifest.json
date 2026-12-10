@@ -126,5 +126,24 @@
       "protectedPixels": 8132715,
       "outsideMaskDifferences": 0
     }
+  },
+  {
+    "name": "facade-starry-night",
+    "source": "assets/Profile Section/facade-starry-night-4k.jpg",
+    "url": "/images/facade-starry-night.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 289730,
+    "highResUrl": "/images/facade-starry-night-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 676554,
+    "generation": {
+      "tool": "imagegen",
+      "nativeWidth": 1672,
+      "nativeHeight": 941,
+      "editTarget": "assets/Hero Section/01-fasad-hotel-4k.jpg",
+      "scope": "Natural urban night with sparse faint stars; overview profile section only"
+    }
   }
 ]

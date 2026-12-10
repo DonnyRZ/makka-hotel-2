@@ -26,6 +26,16 @@ Imagegen prompt:
 
 No missing photo, review, event or video is replaced with an unrelated hotel picture; missing material is presented as **Soonest**.
 
+## Profile section: natural starry-night facade
+
+Only the overview's `.p-profile` photograph uses `public/images/facade-starry-night.webp`, with 960 px and 3840 × 2160 companion exports. The hero's original `facade.webp`, rooftop images, and downloadable PDF are unchanged. Source export: `assets/Profile Section/facade-starry-night-4k.jpg`; native imagegen output: `assets/Profile Section/facade-starry-night-native.png` (1672 × 941). The 4K file is an enlarged export, not native generated 4K. This is a generative atmosphere edit, not a pixel-identical facade reconstruction.
+
+Prepared using the **built-in imagegen** tool from the approved hero facade source. The first dense-starfield version was rejected by the user and is not shipped. The replacement has sparse faint stars, urban atmospheric glow, subdued exterior lighting and a darker foreground.
+
+Final prompt:
+
+> Edit the supplied Mecca Hotel facade photo into an AUTHENTIC, understated real-world urban night photograph. The prior attempt looked fake from thousands of bright stars and neon-orange lighting. Do not repeat that look. START FROM THIS ORIGINAL PHOTO, preserve the exact hotel geometry, full silhouette, facade, two towers, entrance, existing lights, signs, trees, road, crosswalk and camera/framing. Landscape16:9. It must look like a professional photographer took the same shot on a clear night in a city, NOT a rendering, illustration or composited stock sky. Sky: natural subdued charcoal / gray-blue night gradient, subtle city light pollution near horizon and very faint atmospheric haze; only about15–25 tiny faint stars scattered irregularly in the upper sky, barely visible at this exposure, varied brightness with mostly very dim stars. No dense starfield, Milky Way, galaxies, bright nebula, moon, clouds, celestial drama, perfectblue gradient orsparkles. Lighting: physically plausible night exposure, existing hotel architectural lights are softwarm white, restrained amber, with detail retained around lamps, NOT saturated yellow/orange/neon and NOT glowing outlines. Correct neutral stone color, natural highlight rolloff, darker believable garden and street under ambient urban light. Foreground should feel photographed at night, gently subdued rather than artificially daytimebright. Keep building attractive and legible with authentic lowlight dynamic range, slight natural camera grain and softer optical detail; NO HDR, oversharpening, plastic texture, crunchy microcontrast, hyperreal/CGI surface or halo along the roof. Preserve architectural features and road details, don't add people,vehicles,newobjects orwatermarks. Goal: honest architectural hotel night photo with a few subtle real stars, naturally integrated sky and lighting, tasteful luxury hotel editorial photography.
+
 ## Dark-mode logo companion
 
 `public/images/logo-dark.png` was prepared with the built-in imagegen tool from the existing transparent logo. It is 1254 × 1254 RGBA and genuinely transparent (alpha 0–255, non-opaque). MECCA, HOTEL and the bottom ornament are warm ivory for contrast against dark surfaces. The default `logo.png` was not modified.
