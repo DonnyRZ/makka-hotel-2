@@ -103,6 +103,7 @@ def stage(client: paramiko.SSHClient, archive: Path, revision: str, archive_dige
     sftp.close()
     code = COMMON + f"\nrevision = {revision!r}\narchive_digest = {archive_digest!r}\n" + r'''
 import hashlib, socket, tarfile, time
+from urllib.parse import unquote, urlparse
 assert base.resolve() == base and not base.is_symlink(), "Unexpected deployment base path"
 (base / "backups").chmod(0o700)
 # Fail before stopping or replacing anything if a different app owns port 3038.
@@ -148,8 +149,23 @@ with os.fdopen(descriptor, "w") as handle:
     handle.write("\n".join(f"{key}='{value}'" for key,value in needed.items())+"\n")
 stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 backup = base / "backups" / f"makka-hotel-before-{stamp}.dump"
+# The host has multiple PostgreSQL clusters. Resolve the actual database port
+# from the live PostgREST service rather than assuming the default cluster.
+api = json.loads(subprocess.check_output(["docker","inspect","makka-hotel-visitor-api-1"]))[0]
+api_env = dict(value.split("=",1) for value in api["Config"]["Env"] if "=" in value)
+database = urlparse(api_env["PGRST_DB_URI"])
+assert database.hostname == "host.docker.internal", "Unexpected metrics DB host; backup requires verified local host PostgreSQL"
+database_name = unquote(database.path.lstrip("/"))
+database_port = str(database.port or 5432)
+assert database_name, "Metrics database name missing"
+connection = ["--host=/var/run/postgresql", "--port="+database_port, "--dbname="+database_name]
+peer_user = ["runuser", "-u", "postgres", "--"]
+server_version = subprocess.check_output(peer_user+["psql",*connection,"-Atqc","SHOW server_version_num"], text=True).strip()
+server_major = int(server_version) // 10000
+pg_dump = pathlib.Path(f"/usr/lib/postgresql/{server_major}/bin/pg_dump")
+assert pg_dump.is_file(), "Matching PostgreSQL backup tool not installed"
 with os.fdopen(os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as handle:
-    subprocess.run(["runuser","-u","postgres","--","pg_dump","-Fc","makka_hotel"], stdout=handle, check=True)
+    subprocess.run(peer_user+[str(pg_dump),*connection,"-Fc"], stdout=handle, check=True)
 backup.chmod(0o600)
 assert backup.stat().st_size > 0
 baseline = overview(3003)
@@ -176,7 +192,7 @@ if temporary.is_symlink():
     temporary.unlink()
 temporary.symlink_to(release, target_is_directory=True)
 temporary.replace(current)
-result = {"revision":revision,"archiveSha256":archive_digest,"release":str(release),"backup":str(backup),"domainSwitched":False,"totals":totals}
+result = {"revision":revision,"archiveSha256":archive_digest,"release":str(release),"backup":str(backup),"database":{"name":database_name,"port":int(database_port),"serverMajor":server_major},"domainSwitched":False,"totals":totals}
 (base / "release-state.json").write_text(json.dumps(result,indent=2))
 print(json.dumps({"status":"staged","revision":revision,"metricsPreserved":True,"domainSwitched":False}),flush=True)
 '''

@@ -15,7 +15,13 @@ const photos={
 };
 (async()=>{fs.mkdirSync(out,{recursive:true});const report=[];for(const [name,relative] of Object.entries(photos)){
  const input=path.join(project,'assets',relative);const output=path.join(out,name+'.webp');
+ const sourceMeta=await sharp(input).metadata();
+ if(sourceMeta.width!==3840||sourceMeta.height!==2160)throw new Error(`Expected approved 3840×2160 source: ${relative}`);
  await sharp(input).resize({width:1920,withoutEnlargement:true}).webp({quality:90,effort:6}).toFile(output);
  await sharp(input).resize({width:960,withoutEnlargement:true}).webp({quality:88,effort:6}).toFile(path.join(out,name+'-960.webp'));
- const meta=await sharp(output).metadata();report.push({name,source:'assets/'+relative,url:'/images/'+name+'.webp',width:meta.width,height:meta.height,bytes:fs.statSync(output).size});
-}fs.copyFileSync(path.join(project,'assets/logo/Logo Mecca.jpeg'),path.join(out,'logo-original.jpeg'));fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({photos:report.length,totalBytes:report.reduce((n,p)=>n+p.bytes,0)}));})();
+ const highResOutput=path.join(out,name+'-4k.webp');
+ // Preserve the approved 4K source dimensions: no enlargement, crop or retouch.
+ await sharp(input).webp({quality:90,effort:6}).toFile(highResOutput);
+ const meta=await sharp(output).metadata(),highResMeta=await sharp(highResOutput).metadata();
+ report.push({name,source:'assets/'+relative,url:'/images/'+name+'.webp',width:meta.width,height:meta.height,bytes:fs.statSync(output).size,highResUrl:'/images/'+name+'-4k.webp',highResWidth:highResMeta.width,highResHeight:highResMeta.height,highResBytes:fs.statSync(highResOutput).size});
+}fs.copyFileSync(path.join(project,'assets/logo/Logo Mecca.jpeg'),path.join(out,'logo-original.jpeg'));fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({photos:report.length,totalBytes:report.reduce((n,p)=>n+p.bytes,0),highResBytes:report.reduce((n,p)=>n+p.highResBytes,0)}));})();

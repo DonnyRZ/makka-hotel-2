@@ -1,6 +1,6 @@
 # Approved imagery
 
-Photographs are the user's previously approved enhanced hotel images, exported for the web without changing their composition. `scripts/prepare-assets.cjs` creates 1920px WebP images and 960px variants. Primary images total approximately 2.86 MB across nine photographs. All remain landscape.
+Photographs are the user's previously approved enhanced hotel images, exported for the web without changing their composition. `scripts/prepare-assets.cjs` creates 1920px WebP images, 960px variants and `-4k.webp` siblings at the approved source dimensions of 3840 × 2160. The 4K export performs no enlargement, crop or retouch. Primary 1920px images total approximately 2.86 MB across nine photographs. All remain landscape; `asset-manifest.json` records both default and high-resolution dimensions and file sizes.
 
 The original logo is retained as `public/images/logo-original.jpeg`. `public/images/logo.png` is the complete original logo with a genuinely transparent alpha channel, prepared using the built-in imagegen background extraction workflow. It was visually checked against the supplied original and on the site's cream background. Output is 1254 × 1254 RGBA, with transparent pixels (alpha minimum 0, maximum 255; not an opaque background).
 

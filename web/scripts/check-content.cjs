@@ -23,5 +23,5 @@ const gallery=p.renderPage('gallery','en');
 const galleryPhotos=[...gallery.matchAll(/data-gallery-source="([^"]+)"/g)].map(m=>m[1]);
 if(galleryPhotos.length){assert.equal(galleryPhotos.length,6);assert.equal(new Set(galleryPhotos).size,6);}
 const assets=JSON.parse(fs.readFileSync(path.join(project,'public/images/asset-manifest.json'),'utf8'));
-for(const asset of assets){assert.equal(asset.width,1920);assert.ok(asset.width>asset.height);assert.ok(fs.existsSync(path.join(project,'public',asset.url)));}
+for(const asset of assets){assert.equal(asset.width,1920);assert.ok(asset.width>asset.height);assert.ok(fs.existsSync(path.join(project,'public',asset.url)));if(asset.highResUrl){assert.equal(asset.highResWidth,3840);assert.equal(asset.highResHeight,2160);assert.ok(fs.existsSync(path.join(project,'public',asset.highResUrl)));}}
 console.log(`Content verified: ${p.PAGE_IDS.length*t.locales.length} localized page renders, Soonest labels, unique gallery and ${assets.length} landscape image assets.`);

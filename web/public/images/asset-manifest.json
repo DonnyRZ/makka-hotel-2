@@ -5,7 +5,11 @@
     "url": "/images/facade.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 319706
+    "bytes": 319706,
+    "highResUrl": "/images/facade-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 774230
   },
   {
     "name": "hero-room",
@@ -13,7 +17,11 @@
     "url": "/images/hero-room.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 344510
+    "bytes": 344510,
+    "highResUrl": "/images/hero-room-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 816696
   },
   {
     "name": "dining",
@@ -21,7 +29,11 @@
     "url": "/images/dining.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 404912
+    "bytes": 404912,
+    "highResUrl": "/images/dining-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 928298
   },
   {
     "name": "rooftop",
@@ -29,7 +41,11 @@
     "url": "/images/rooftop.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 319712
+    "bytes": 319712,
+    "highResUrl": "/images/rooftop-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 733082
   },
   {
     "name": "terrace",
@@ -37,7 +53,11 @@
     "url": "/images/terrace.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 288702
+    "bytes": 288702,
+    "highResUrl": "/images/terrace-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 679516
   },
   {
     "name": "room-front",
@@ -45,7 +65,11 @@
     "url": "/images/room-front.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 348808
+    "bytes": 348808,
+    "highResUrl": "/images/room-front-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 827580
   },
   {
     "name": "room-tv",
@@ -53,7 +77,11 @@
     "url": "/images/room-tv.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 260226
+    "bytes": 260226,
+    "highResUrl": "/images/room-tv-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 660114
   },
   {
     "name": "bathroom",
@@ -61,7 +89,11 @@
     "url": "/images/bathroom.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 327740
+    "bytes": 327740,
+    "highResUrl": "/images/bathroom-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 769718
   },
   {
     "name": "balcony",
@@ -69,6 +101,10 @@
     "url": "/images/balcony.webp",
     "width": 1920,
     "height": 1080,
-    "bytes": 240938
+    "bytes": 240938,
+    "highResUrl": "/images/balcony-4k.webp",
+    "highResWidth": 3840,
+    "highResHeight": 2160,
+    "highResBytes": 567710
   }
 ]

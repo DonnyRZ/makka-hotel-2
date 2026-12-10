@@ -32,5 +32,6 @@ export function renderPage(pageId: PageId, locale: string = 'en'): string {
   .replaceAll('In their words','In Their Words')
   .replaceAll('Find your way','Our Location')
   .replaceAll('Discover the neighbourhood','Beyond the Hotel')
-  .replaceAll('Download profile','Download Profile');
+  .replaceAll('Download profile','Download Profile')
+  .replace(/src="(\/images\/[a-z-]+)\.webp"/g,(_match,base:string)=>`src="${base}.webp" srcset="${base}-960.webp 960w, ${base}.webp 1920w, ${base}-4k.webp 3840w" sizes="100vw"`);
 }
