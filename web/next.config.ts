@@ -20,7 +20,11 @@ const config: NextConfig = {
       {key:'X-Content-Type-Options',value:'nosniff'},
       {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
       {key:'X-Frame-Options',value:'SAMEORIGIN'},
-    ]},{source:'/images/:path*',headers:[{key:'Cache-Control',value:'public, max-age=86400, stale-while-revalidate=604800'}]}];
+    ]},{source:'/images/:path*',headers:[{key:'Cache-Control',value:'public, max-age=86400, stale-while-revalidate=604800'}]},
+    {source:'/docs/mecca-hotel-profile.pdf',headers:[
+      {key:'Content-Type',value:'application/pdf'},
+      {key:'Content-Disposition',value:'attachment; filename="Mecca-Hotel-Profile.pdf"'},
+    ]}];
   },
 };
 export default createNextIntlPlugin('./src/i18n/request.ts')(config);

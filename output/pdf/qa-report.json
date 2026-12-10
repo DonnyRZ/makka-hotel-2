@@ -1,0 +1,28 @@
+{
+  "pages": 3,
+  "pageSizePoints": [
+    1440.0,
+    810.0
+  ],
+  "links": [
+    "https://mecca-hotel.com",
+    "https://www.instagram.com/mecca.hotel?lqvp=MXBmbXl6eGwybXhoMA==",
+    "https://maps.app.goo.gl/YgYg5Fvig1WbzgfN6",
+    "https://mecca-hotel.com",
+    "https://maps.app.goo.gl/YgYg5Fvig1WbzgfN6"
+  ],
+  "outOfPageWords": [],
+  "requiredFacts": {
+    "30": true,
+    "four-star": true,
+    "Standard": true,
+    "Balcony": true,
+    "Tashkent": true,
+    "Saji Nusantara": true,
+    "7oz Espresso": true,
+    "Lounge Bar - Soonest": true
+  },
+  "sha256": "31b280a6caae60f0ce6f81e2945f19e75945078b06a61409c624e72d5c95cf8a",
+  "publicCopyIdentical": true,
+  "visualInspection": "All three latest 80dpi PNGs inspected: body text fits, no overlap or clipping, smooth cover gradient, approved full-landscape photographs, footer and links legible."
+}

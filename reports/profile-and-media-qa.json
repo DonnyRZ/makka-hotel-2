@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "productionBuild": "passed",
+    "unitAndRegressionTests": 21,
+    "localizedRoutes": 44,
+    "landscapePhotos": 10,
+    "profilePdf": {
+      "pages": 3,
+      "sha256": "31b280a6caae60f0ce6f81e2945f19e75945078b06a61409c624e72d5c95cf8a",
+      "renderedPagesInspected": 3,
+      "validPdfResponse": true,
+      "attachmentHeader": true
+    },
+    "content": "supplied Maps and Instagram; other socials Soonest; News tabs and landscape guest-perspective block removed",
+    "balcony": "glazing-only imagegen composite; Standard unchanged; zero changed source pixels outside mask",
+    "browser": {
+      "desktopWidth": 1280,
+      "mobileWidth": 390,
+      "horizontalOverflow": false,
+      "carouselMoves": true,
+      "hoverPauseTransform": "translate3d(-273.795px, 0px, 0px)",
+      "resumeObserved": true,
+      "pdfDownloadEvent": "browser bridge expired while waiting; HTTP file delivery and component handoff verified separately"
+    },
+    "reviewMedia": "No review files supplied; placeholders stay Soonest. Valid-video enlarged playback unmuted/volume1 and cleanup covered by mocked tests."
+  }
+}

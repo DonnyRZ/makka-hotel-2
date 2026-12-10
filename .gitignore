@@ -28,3 +28,5 @@ tmp-build-templates.cjs
 build-room-review.cjs
 __pycache__/
 reports/visual-qa/*.jpg
+/output/pdf/pages/
+/output/pdf/mecca-hotel-profile.pdf

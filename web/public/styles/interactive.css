@@ -2,3 +2,13 @@
 @media(max-width:600px){.site-dialog-copy{padding:56px 24px 28px}.site-dialog-copy h2{font-size:28px}.site-geography{grid-template-columns:1fr}.site-dialog figure{padding:60px 12px 0}.site-dialog figcaption{font-size:11px}.p-slider-controls button{width:22px}.p-slider-controls button::after{background:#22312933}.p-slider-controls button[aria-current=true]{width:44px}.p-slider-controls button[aria-current=true]::after{background:var(--mk-action)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 html[data-large-text=true] .mk-root :is(p,a,button,label,li){font-size:1.125em!important}
+.r-review-carousel{--review-gap:26px;--review-card-width:calc((min(930px,calc(100vw - 112px)) - 52px)/3);max-width:930px;margin-inline:auto}
+.r-review-viewport{width:100%;overflow:hidden;touch-action:pan-y}
+.r-review-carousel [data-review-track]{display:flex;width:max-content;max-width:none;margin:0;gap:var(--review-gap);overflow:visible;scroll-snap-type:none;will-change:transform}
+.r-review-carousel [data-review-item]{flex:0 0 var(--review-card-width);width:var(--review-card-width);min-width:0;scroll-snap-align:none}
+.r-review-carousel [data-review-item] img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.site-dialog--video{width:min(1100px,calc(100% - 40px));background:#111;color:white;overflow:hidden}
+.site-video-heading{padding:24px 76px 20px 24px}.site-video-heading h2{color:white;font-size:24px}.site-video-heading p{color:#ded8cf;font-size:15px;margin-top:6px}
+.site-video-dialog>video{display:block;width:100%;max-height:calc(100dvh - 160px);object-fit:contain;background:#000}
+@media(max-width:1024px){.r-review-carousel{--review-gap:18px;--review-card-width:calc((100vw - 100px)/3)}}
+@media(max-width:600px){.r-review-carousel{--review-gap:16px;--review-card-width:calc((100vw - 40px)*.78)}.site-dialog--video{width:calc(100% - 24px)}.site-video-heading{padding:24px 66px 20px 20px}.site-video-heading h2{font-size:20px}.site-video-dialog>video{max-height:calc(100dvh - 180px)}}

@@ -1,0 +1,44 @@
+{
+  "title": "Mecca Hotel - Hotel Profile",
+  "pages": 3,
+  "pageSizePoints": [
+    1440,
+    810
+  ],
+  "visualReference": [
+    "hadith-hotel-2/web/public/docs/hadith-hotel-profile-summary.pdf",
+    "hadith-hotel-2/HADITH HOTEL PROFILE PRESENTATION 09.07.2026.pdf"
+  ],
+  "verifiedFacts": [
+    "30 rooms",
+    "Four-star Class Rating",
+    "Standard and Balcony room types",
+    "Tashkent, Uzbekistan",
+    "Saji Nusantara Restaurant",
+    "7oz Espresso",
+    "Lounge Bar photography unavailable: Soonest"
+  ],
+  "officialLinks": {
+    "website": "https://mecca-hotel.com",
+    "instagram": "https://www.instagram.com/mecca.hotel?lqvp=MXBmbXl6eGwybXhoMA==",
+    "maps": "https://maps.app.goo.gl/YgYg5Fvig1WbzgfN6"
+  },
+  "contactNote": "No verified local telephone or email was found; none is invented or printed.",
+  "imageSources": {
+    "facade-4k.webp": "web\\public\\images\\facade-4k.webp",
+    "logo-dark.png": "web\\public\\images\\logo-dark.png",
+    "room-front-4k.webp": "web\\public\\images\\room-front-4k.webp",
+    "dining-4k.webp": "web\\public\\images\\dining-4k.webp",
+    "rooftop-4k.webp": "web\\public\\images\\rooftop-4k.webp",
+    "balcony-room-tv-4k.webp": "web\\public\\images\\balcony-room-tv-4k.webp"
+  },
+  "fonts": {
+    "Title": "Title",
+    "TitleItalic": "TitleItalic",
+    "Body": "Body",
+    "BodyMedium": "BodyMedium",
+    "BodyBold": "BodyBold"
+  },
+  "pdf": "output\\pdf\\mecca-hotel-profile.pdf",
+  "publicCopy": "web\\public\\docs\\mecca-hotel-profile.pdf"
+}

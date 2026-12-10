@@ -12,6 +12,7 @@ const photos={
  'room-tv':'rooms/standar/13-kamar-tv-4k.jpg',
  'bathroom':'rooms/standar/08-kamar-mandi-4k.jpg',
  'balcony':'rooms/balkonik/03-balkon-4k.jpg',
+ 'balcony-room-tv':'rooms/balkonik/13-kamar-tv-balcony-composite-4k.png',
 };
 (async()=>{fs.mkdirSync(out,{recursive:true});const report=[];for(const [name,relative] of Object.entries(photos)){
  const input=path.join(project,'assets',relative);const output=path.join(out,name+'.webp');
@@ -23,5 +24,7 @@ const photos={
  // Preserve the approved 4K source dimensions: no enlargement, crop or retouch.
  await sharp(input).webp({quality:90,effort:6}).toFile(highResOutput);
  const meta=await sharp(output).metadata(),highResMeta=await sharp(highResOutput).metadata();
- report.push({name,source:'assets/'+relative,url:'/images/'+name+'.webp',width:meta.width,height:meta.height,bytes:fs.statSync(output).size,highResUrl:'/images/'+name+'-4k.webp',highResWidth:highResMeta.width,highResHeight:highResMeta.height,highResBytes:fs.statSync(highResOutput).size});
+ const entry={name,source:'assets/'+relative,url:'/images/'+name+'.webp',width:meta.width,height:meta.height,bytes:fs.statSync(output).size,highResUrl:'/images/'+name+'-4k.webp',highResWidth:highResMeta.width,highResHeight:highResMeta.height,highResBytes:fs.statSync(highResOutput).size};
+ if(name==='balcony-room-tv'){const fidelity=JSON.parse(fs.readFileSync(path.join(project,'assets/rooms/balkonik/13-kamar-tv-balcony-composite-report.json'),'utf8'));entry.generation={tool:'imagegen',nativeExteriorWidth:1672,nativeExteriorHeight:941,composition:'Glazing-only composite on original3840×2160room; no interior retouch',protectedPixels:fidelity.protectedPixels,outsideMaskDifferences:fidelity.outsideMaskDifferences};}
+ report.push(entry);
 }fs.copyFileSync(path.join(project,'assets/logo/Logo Mecca.jpeg'),path.join(out,'logo-original.jpeg'));fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({photos:report.length,totalBytes:report.reduce((n,p)=>n+p.bytes,0),highResBytes:report.reduce((n,p)=>n+p.highResBytes,0)}));})();

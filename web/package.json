@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:metrics": "node --test tests/metrics*.mjs",
-    "test": "node --test tests/metrics.test.mjs tests/dialog-state.test.cjs"
+    "test": "node --test tests/metrics.test.mjs tests/dialog-state.test.cjs tests/download-profile.test.cjs tests/review-carousel.test.cjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

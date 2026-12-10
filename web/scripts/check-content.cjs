@@ -23,10 +23,22 @@ for(const locale of t.locales){
  assert.ok(article.includes(escape(legacy.legacyNewsCopy[locale].article.lead)),`${locale}: original article body`);
  assert.ok(article.includes(legacy.legacyNewsItem.video),`${locale}: original event video`);
 }
+for(const pageId of p.PAGE_IDS){
+ const markup=p.renderPage(pageId,'en');
+ assert.ok(markup.includes('href="https://maps.app.goo.gl/YgYg5Fvig1WbzgfN6"'),pageId+': supplied Maps link');
+ assert.ok(markup.includes('href="https://www.instagram.com/mecca.hotel?lqvp=MXBmbXl6eGwybXhoMA=="'),pageId+': supplied Instagram link');
+ assert.ok(!markup.includes('39.8081667'),pageId+': incorrect legacy location removed');
+ for(const name of ['Facebook','Telegram','Youtube'])assert.ok(markup.includes('data-soonest aria-label="'+name+'"'),pageId+': unavailable social remains Soonest');
+}
+assert.ok(!p.renderPage('news').includes('p-subnav'),'News category tabs removed');
+assert.ok(!p.renderPage('stories-and-highlights').includes('r-landscape-video'),'Guest perspective landscape block removed');
+assert.ok(p.renderPage('overview').includes('href="/docs/mecca-hotel-profile.pdf"'),'Profile points to real PDF');
 assert.equal(legacy.legacyNewsItem.publishedAt,null,'No publication date invented');
 assert.equal(t.translate('Cafe &amp; Dining','id'),'Kafe & Restoran');
 assert.equal(t.translate('Show slide 3','ru'),'Показать слайд 3');
 assert.equal(t.localizeMarkup('<a href="/id" aria-label="Choose language">Cafe &amp; Dining</a>','id'),'<a href="/id" aria-label="Pilih bahasa">Kafe &amp; Restoran</a>');
+assert.ok(p.renderPage('balcony-room').includes('/images/balcony-room-tv.webp'),'Balcony uses its edited exterior');
+assert.ok(!p.renderPage('standard-room').includes('/images/balcony-room-tv.webp'),'Standard retains original photograph');
 const gallery=p.renderPage('gallery','en');
 const galleryPhotos=[...gallery.matchAll(/data-gallery-source="([^"]+)"/g)].map(m=>m[1]);
 if(galleryPhotos.length){assert.equal(galleryPhotos.length,6);assert.equal(new Set(galleryPhotos).size,6);}
