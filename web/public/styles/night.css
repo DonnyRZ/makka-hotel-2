@@ -1,0 +1,161 @@
+/* Night mode only. Keep the approved light design and all layout geometry intact. */
+html[data-mk-theme="dark"]{
+  color-scheme:dark;
+  --mk-page:#14211c;
+  --mk-paper:#1c2b25;
+  --mk-plate:#223129;
+  --mk-band:#18251f;
+  --mk-ink:#e4dccd;
+  --mk-heading:#f3eadb;
+  --mk-muted:#c3b7a3;
+  --mk-action:#c9a16a;
+  --mk-action-hover:#dfb77f;
+  --mk-rule:#526257;
+  --mk-ornament:#c4a57a;
+  --mk-on-action:#14211c;
+}
+
+/* Remove light-only backing plates that otherwise inherit pale night text. */
+html[data-mk-theme="dark"] :is(.p-room-card,.r-language summary,.r-language>div,.p-metric,.p-news-card,.p-news-feature,.r-quotes article,.p-detail-info>div){
+  background:var(--mk-paper);
+  color:var(--mk-ink);
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.p-booking,.p-profile-panel,.r-menu-panel,.p-photo-pending,.mk-frame){
+  background-color:var(--mk-page);
+  color:var(--mk-ink);
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.p-info-band,.p-unavailable,.site-soonest-media,.site-soonest-panel,.site-map-soonest,.r-guest>span){
+  background-color:var(--mk-plate);
+  color:var(--mk-muted);
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.p-header,.p-footer){
+  color:var(--mk-ink);
+}
+html[data-mk-theme="dark"] .r-language a:first-child,
+html[data-mk-theme="dark"] .r-language a:hover,
+html[data-mk-theme="dark"] .r-language a:focus-visible{
+  background:var(--mk-plate);
+  color:var(--mk-heading);
+}
+html[data-mk-theme="dark"] :is(.p-text-link,.p-room-icons,.p-visitor,.p-caption,.p-breadcrumb,.p-small-tag,.p-eyebrow,.p-editorial-tag,.r-content-note){
+  color:var(--mk-muted);
+}
+html[data-mk-theme="dark"] :is(.p-amenity-row,.p-amenity-row:last-child,.p-footer-bottom,.p-footer-grid>div:last-child){
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.mk-pattern--header,.mk-pattern--footer)::before{
+  opacity:.06;
+}
+
+/* Gold actions need dark ink; outlined actions need a dark fill and pale ink. */
+html[data-mk-theme="dark"] .mk-ticket{
+  --mk-ticket-edge:var(--mk-action);
+  --mk-ticket-fill:var(--mk-action);
+  --mk-ticket-line:var(--mk-page);
+  color:var(--mk-on-action)!important;
+}
+html[data-mk-theme="dark"] .mk-ticket:hover{
+  --mk-ticket-fill:var(--mk-action-hover);
+}
+html[data-mk-theme="dark"] .mk-ticket--outline{
+  --mk-ticket-fill:var(--mk-paper);
+  --mk-ticket-line:var(--mk-paper);
+  color:var(--mk-ink)!important;
+}
+html[data-mk-theme="dark"] .mk-ticket--outline:hover{
+  --mk-ticket-fill:var(--mk-plate);
+}
+html[data-mk-theme="dark"] :is(.p-stay-panel,.p-video>.site-soonest-media){
+  background:var(--mk-plate);
+  color:var(--mk-ink);
+}
+html[data-mk-theme="dark"] .p-stay-panel h3{
+  color:var(--mk-heading);
+}
+html[data-mk-theme="dark"] :is(.p-stay-panel p,.p-stay-panel label,.p-stay-field){
+  color:var(--mk-muted);
+}
+html[data-mk-theme="dark"] .p-stay-field{
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] .p-stay-panel .mk-ticket{
+  --mk-ticket-edge:var(--mk-action);
+  --mk-ticket-fill:var(--mk-action);
+  --mk-ticket-line:var(--mk-plate);
+  color:var(--mk-on-action)!important;
+}
+html[data-mk-theme="dark"] .p-stay-panel .mk-ticket:hover{
+  --mk-ticket-fill:var(--mk-action-hover);
+}
+html[data-mk-theme="dark"] :is(.p-social-button,.p-socials>span,.p-pagination span.active,.p-map-placeholder .p-map-disc){
+  background:var(--mk-action);
+  color:var(--mk-on-action);
+}
+html[data-mk-theme="dark"] :is(.p-social-button,.p-socials>span)>.mk-icon{
+  color:var(--mk-on-action);
+  background:currentColor;
+}
+
+/* Expand controls sit above natural photography; their own backing provides contrast. */
+html[data-mk-theme="dark"] :is(.r-gallery a>span,.p-gallery figure .p-expand){
+  background:var(--mk-paper);
+  color:var(--mk-heading);
+}
+html[data-mk-theme="dark"] .p-map-placeholder{
+  background-color:var(--mk-plate);
+  background-image:linear-gradient(#52625744 1px,transparent 1px),linear-gradient(90deg,#52625744 1px,transparent 1px);
+}
+html[data-mk-theme="dark"] .p-map-frame{
+  color-scheme:light;
+  background:var(--mk-paper);
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.r-controls>button,.site-dialog-controls button,.site-dialog-close){
+  background:var(--mk-paper);
+  color:var(--mk-heading);
+  border-color:var(--mk-rule);
+}
+html[data-mk-theme="dark"] :is(.r-controls>button:hover,.site-dialog-controls button:hover,.site-dialog-close:hover){
+  background:var(--mk-plate);
+}
+html[data-mk-theme="dark"] .p-video-caption,
+html[data-mk-theme="dark"] .p-video-caption h2{
+  color:var(--mk-heading);
+}
+html[data-mk-theme="dark"] .r-video-pattern{
+  background-color:var(--mk-band);
+}
+html[data-mk-theme="dark"] .r-portrait .r-video-label{
+  color:var(--mk-heading);
+}
+
+/* Mobile hero copy is below the photograph, rather than overlaid on it. */
+@media(max-width:600px){
+  html[data-mk-theme="dark"] .p-hero-copy{
+    color:var(--mk-heading);
+  }
+  html[data-mk-theme="dark"] .p-hero-copy h1{
+    color:var(--mk-heading);
+  }
+  html[data-mk-theme="dark"] :is(.p-hero-copy p,.p-hero-copy .p-eyebrow,.p-slider-controls small){
+    color:var(--mk-muted);
+  }
+  html[data-mk-theme="dark"] .p-slider-controls button::after{
+    background:#c3b7a380;
+  }
+  html[data-mk-theme="dark"] .p-slider-controls button[aria-current=true]::after{
+    background:var(--mk-heading);
+  }
+}
+
+/* The accessibility contrast toggle must not restore light-mode brown text. */
+html[data-mk-theme="dark"][data-high-contrast="true"]{
+  --mk-ink:#ffffff;
+  --mk-heading:#ffffff;
+  --mk-muted:#f3eadb;
+  --mk-rule:#9caa9f;
+  --mk-ornament:#e7c692;
+}

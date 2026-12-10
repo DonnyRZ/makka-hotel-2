@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:metrics": "node --test tests/metrics*.mjs"
+    "test:metrics": "node --test tests/metrics*.mjs",
+    "test": "node --test tests/metrics.test.mjs tests/dialog-state.test.cjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -26,6 +27,7 @@
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "jsdom": "^31.0.1",
     "prisma": "^6.19.3",
     "tailwindcss": "^4",
     "typescript": "^5"

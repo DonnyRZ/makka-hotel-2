@@ -8,5 +8,5 @@ export function generateStaticParams(){return locales.map(locale=>({locale}));}
 export default async function LocaleLayout({children,params}:{children:React.ReactNode;params:Promise<{locale:string}>}){
  const {locale}=await params;
  if(!locales.includes(locale))notFound();
- return <html lang={locale}><head><link rel="stylesheet" href="/design-kit/kit.css"/><link rel="stylesheet" href="/styles/mockup.css"/><link rel="stylesheet" href="/styles/responsive.css"/><link rel="stylesheet" href="/styles/site.css"/><link rel="stylesheet" href="/styles/interactive.css"/></head><body className="mk-root"><NextIntlClientProvider locale={locale} messages={{}}>{children}</NextIntlClientProvider></body></html>;
+ return <html lang={locale}><head><link rel="stylesheet" href="/design-kit/kit.css"/><link rel="stylesheet" href="/styles/mockup.css"/><link rel="stylesheet" href="/styles/responsive.css"/><link rel="stylesheet" href="/styles/site.css"/><link rel="stylesheet" href="/styles/interactive.css"/><link rel="stylesheet" href="/styles/news.css"/><link rel="stylesheet" href="/styles/night.css"/></head><body className="mk-root"><NextIntlClientProvider locale={locale} messages={{}}>{children}</NextIntlClientProvider></body></html>;
 }

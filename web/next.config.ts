@@ -6,10 +6,13 @@ const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      {source:'/balkonik-room',destination:'/en/balcony-room',permanent:true},
+      {source:'/:locale(en|id|ru|uz)/balkonik-room',destination:'/:locale/balcony-room',permanent:true},
+      {source:'/news/:slug',destination:'/en/news/:slug',permanent:true},
       {source: '/', destination: '/en', permanent: false},
       {source: '/reviews', destination: '/en/stories-and-highlights', permanent: true},
       {source: '/:locale(en|id|ru|uz)/reviews', destination: '/:locale/stories-and-highlights', permanent: true},
-      ...['suites-and-rooms','cafe-and-dining','news','stories-and-highlights','gallery','standard-room','balkonik-room','saji-nusantara','7oz-espresso'].map(page=>({source:`/${page}`,destination:`/en/${page}`,permanent:true})),
+      ...['suites-and-rooms','cafe-and-dining','news','stories-and-highlights','gallery','standard-room','balcony-room','saji-nusantara','7oz-espresso'].map(page=>({source:`/${page}`,destination:`/en/${page}`,permanent:true})),
     ];
   },
   async headers() {

@@ -30,3 +30,7 @@ No production credentials are tracked. `.env.docker.example` documents required 
 - `reports/visual-qa/checks.json`:all30 page/viewport checks. Overview's ten main blocks match the approved reference bounds with zero geometry delta on1280px,820px and390px widths. Expected content revisions are transparent logo, Soonest for missing media, six unique Gallery scenes, actual metric counters and the verified existing map.
 
 Mockup history and original raw assets remain in the local project folder; production source is self-contained under `web/`. Production photos, transparent logo and required design-kit files are tracked.
+
+## Follow-up fixes
+
+Dialog state is isolated from the enhanced page DOM so closing statistics, gallery or availability dialogs preserves counters and controls without registering additional visits. `npm test` covers the reported failure, including Escape/close and photo controls. Dark mode uses readable paired surface/text colors and an ivory-wordmark transparent logo variant. The room product name is Balcony; former URLs redirect permanently. The original TITF article, three photos and event video from the older Mecca site are restored in four languages, with its original slug and no invented date. HTTP smoke now checks44 localized pages and legacy redirects.

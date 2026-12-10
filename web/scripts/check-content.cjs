@@ -1,21 +1,29 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const ts=require('typescript');
 const project=path.resolve(__dirname,'..');
-function load(file){const code=ts.transpileModule(fs.readFileSync(path.join(project,file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021}}).outputText;const module={exports:{}};new Function('module','exports','require',code)(module,module.exports,require);return module.exports;}
+function load(file){const code=ts.transpileModule(fs.readFileSync(path.join(project,file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021}}).outputText;const module={exports:{}};const localRequire=id=>id.startsWith('.')?load(path.relative(project,path.resolve(project,path.dirname(file),id+'.ts'))):require(id);new Function('module','exports','require',code)(module,module.exports,localRequire);return module.exports;}
 const t=load('src/lib/translations.ts'),p=load('src/lib/pageTemplates.ts');
+const news=load('src/lib/newsPages.ts'),legacy=load('src/lib/legacyNews.ts');
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const locale of t.locales){
  for(const pageId of p.PAGE_IDS){
   const markup=t.localizeMarkup(p.renderPage(pageId,locale),locale);
   assert.ok(markup.includes(`href="/${locale}`),`${pageId}/${locale}: localized routes`);
   assert.ok(!markup.includes('__LOCALE__'),`${pageId}/${locale}: no unresolved locale token`);
   assert.ok(!markup.includes('Mecca Hotel mockup'),`${pageId}/${locale}: no mockup title`);
+  assert.ok(!markup.includes('Balkonik'),`${pageId}/${locale}: room name is Balcony`);
   if(locale!=='en'){
    assert.ok(!markup.includes('>Overview<'),`${pageId}/${locale}: navigation translated`);
    assert.ok(!markup.includes('>Book a stay<'),`${pageId}/${locale}: booking translated`);
   }
  }
  assert.equal(t.translate('Soonest',locale),'Soonest');
+ const listing=news.renderContentPage('news',locale),article=news.renderNewsArticle(locale);
+ assert.ok(listing.includes(escape(legacy.legacyNewsCopy[locale].article.title)),`${locale}: existing news featured`);
+ assert.ok(article.includes(escape(legacy.legacyNewsCopy[locale].article.lead)),`${locale}: original article body`);
+ assert.ok(article.includes(legacy.legacyNewsItem.video),`${locale}: original event video`);
 }
+assert.equal(legacy.legacyNewsItem.publishedAt,null,'No publication date invented');
 assert.equal(t.translate('Cafe &amp; Dining','id'),'Kafe & Restoran');
 assert.equal(t.translate('Show slide 3','ru'),'Показать слайд 3');
 assert.equal(t.localizeMarkup('<a href="/id" aria-label="Choose language">Cafe &amp; Dining</a>','id'),'<a href="/id" aria-label="Pilih bahasa">Kafe &amp; Restoran</a>');

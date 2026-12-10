@@ -1,0 +1,271 @@
+{
+  "dialogRegression": "failed before fix; passed after PageSurface isolation",
+  "nightDesktop": [
+    {
+      "page": "overview",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "suites-and-rooms",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 8.403655192097151,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "cafe-and-dining",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 8.403655192097151,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "news",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "stories-and-highlights",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "gallery",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 12.196961049500567,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "standard-room",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "balcony-room",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "saji-nusantara",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "7oz-espresso",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 6.900712454452435,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    {
+      "page": "news/mecca-hotel-tashkent-international-tourism-fair",
+      "logo": "/images/logo-dark.png",
+      "low": [],
+      "min": 8.403655192097151,
+      "mode": "dark",
+      "oldName": false,
+      "scrollWidth": 1280,
+      "width": 1280
+    }
+  ],
+  "nightResponsive": [
+    {
+      "page": "overview",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "suites-and-rooms",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "cafe-and-dining",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "news",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "stories-and-highlights",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "gallery",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "standard-room",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "balcony-room",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "saji-nusantara",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "7oz-espresso",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "news/mecca-hotel-tashkent-international-tourism-fair",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "page": "overview",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "suites-and-rooms",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "cafe-and-dining",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "news",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "stories-and-highlights",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "gallery",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "standard-room",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "balcony-room",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "saji-nusantara",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "7oz-espresso",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "page": "news/mecca-hotel-tashkent-international-tourism-fair",
+      "logo": "/images/logo-dark.png",
+      "mode": "dark",
+      "scrollWidth": 390,
+      "width": 390
+    }
+  ]
+}
