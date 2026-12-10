@@ -1,0 +1,74 @@
+[
+  {
+    "name": "facade",
+    "source": "assets/Hero Section/01-fasad-hotel-4k.jpg",
+    "url": "/images/facade.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 319706
+  },
+  {
+    "name": "hero-room",
+    "source": "assets/Hero Section/02-kamar-4k.jpg",
+    "url": "/images/hero-room.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 344510
+  },
+  {
+    "name": "dining",
+    "source": "assets/Cafe and Dining/Saji Nusantara/03-dining-4k.jpg",
+    "url": "/images/dining.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 404912
+  },
+  {
+    "name": "rooftop",
+    "source": "assets/Cafe and Dining/7oz Espresso/04-seven-oz-espresso-rooftop-4k.jpg",
+    "url": "/images/rooftop.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 319712
+  },
+  {
+    "name": "terrace",
+    "source": "assets/Hero Section/05-teras-balkon-4k.jpg",
+    "url": "/images/terrace.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 288702
+  },
+  {
+    "name": "room-front",
+    "source": "assets/rooms/standar/11-kamar-depan-4k.jpg",
+    "url": "/images/room-front.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 348808
+  },
+  {
+    "name": "room-tv",
+    "source": "assets/rooms/standar/13-kamar-tv-4k.jpg",
+    "url": "/images/room-tv.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 260226
+  },
+  {
+    "name": "bathroom",
+    "source": "assets/rooms/standar/08-kamar-mandi-4k.jpg",
+    "url": "/images/bathroom.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 327740
+  },
+  {
+    "name": "balcony",
+    "source": "assets/rooms/balkonik/03-balkon-4k.jpg",
+    "url": "/images/balcony.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 240938
+  }
+]

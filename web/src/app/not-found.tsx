@@ -1,0 +1,1 @@
+export default function NotFound(){return <html lang="en"><body style={{margin:0,background:'#fffbf7',color:'#39211c',fontFamily:'Arial,sans-serif',padding:'15vh 24px',textAlign:'center'}}><h1>Page not found</h1><p>Let’s find your way back to Mecca Hotel.</p><a href="/en" style={{color:'#223129'}}>Back to Overview</a></body></html>;}

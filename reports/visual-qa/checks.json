@@ -1,0 +1,688 @@
+{
+  "checkedAt": "2026-12-10T10:01:08.674Z",
+  "pages": [
+    {
+      "device": "desktop",
+      "page": "overview",
+      "fonts": "loaded",
+      "h1": "A warm welcome.A memorable stay.",
+      "height": 6174,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "suites-and-rooms",
+      "fonts": "loaded",
+      "h1": "Suites & Rooms",
+      "height": 2686,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "cafe-and-dining",
+      "fonts": "loaded",
+      "h1": "Cafe & Dining",
+      "height": 2776,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "news",
+      "fonts": "loaded",
+      "h1": "News & updates",
+      "height": 2392,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "stories-and-highlights",
+      "fonts": "loaded",
+      "h1": "Reviews",
+      "height": 3466,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "gallery",
+      "fonts": "loaded",
+      "h1": "Gallery",
+      "height": 1243,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "standard-room",
+      "fonts": "loaded",
+      "h1": "Standard",
+      "height": 2659,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "balkonik-room",
+      "fonts": "loaded",
+      "h1": "Balkonik",
+      "height": 2659,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "saji-nusantara",
+      "fonts": "loaded",
+      "h1": "Saji Nusantara",
+      "height": 2818,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "desktop",
+      "page": "7oz-espresso",
+      "fonts": "loaded",
+      "h1": "7oz Espresso",
+      "height": 2818,
+      "scrollWidth": 1280,
+      "width": 1280,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "overview",
+      "broken": [],
+      "fonts": "loaded",
+      "h1": "A warm welcome.A memorable stay.",
+      "height": 6126,
+      "scrollWidth": 820,
+      "width": 820
+    },
+    {
+      "device": "tablet",
+      "page": "suites-and-rooms",
+      "fonts": "loaded",
+      "h1": "Suites & Rooms",
+      "height": 2548,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "cafe-and-dining",
+      "fonts": "loaded",
+      "h1": "Cafe & Dining",
+      "height": 2526,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "news",
+      "fonts": "loaded",
+      "h1": "News & updates",
+      "height": 2982,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "stories-and-highlights",
+      "fonts": "loaded",
+      "h1": "Reviews",
+      "height": 3240,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "gallery",
+      "fonts": "loaded",
+      "h1": "Gallery",
+      "height": 1702,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "standard-room",
+      "fonts": "loaded",
+      "h1": "Standard",
+      "height": 2566,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "balkonik-room",
+      "fonts": "loaded",
+      "h1": "Balkonik",
+      "height": 2569,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "saji-nusantara",
+      "fonts": "loaded",
+      "h1": "Saji Nusantara",
+      "height": 2794,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "tablet",
+      "page": "7oz-espresso",
+      "fonts": "loaded",
+      "h1": "7oz Espresso",
+      "height": 2794,
+      "scrollWidth": 820,
+      "width": 820,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "overview",
+      "broken": [],
+      "fonts": "loaded",
+      "h1": "A warm welcome.A memorable stay.",
+      "height": 7143,
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "device": "mobile",
+      "page": "suites-and-rooms",
+      "fonts": "loaded",
+      "h1": "Suites & Rooms",
+      "height": 3041,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "cafe-and-dining",
+      "fonts": "loaded",
+      "h1": "Cafe & Dining",
+      "height": 2710,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "news",
+      "fonts": "loaded",
+      "h1": "News & updates",
+      "height": 4213,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "stories-and-highlights",
+      "fonts": "loaded",
+      "h1": "Reviews",
+      "height": 3338,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "gallery",
+      "fonts": "loaded",
+      "h1": "Gallery",
+      "height": 1299,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "standard-room",
+      "fonts": "loaded",
+      "h1": "Standard",
+      "height": 2966,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "balkonik-room",
+      "fonts": "loaded",
+      "h1": "Balkonik",
+      "height": 2966,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "saji-nusantara",
+      "fonts": "loaded",
+      "h1": "Saji Nusantara",
+      "height": 2602,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    },
+    {
+      "device": "mobile",
+      "page": "7oz-espresso",
+      "fonts": "loaded",
+      "h1": "7oz Espresso",
+      "height": 2630,
+      "scrollWidth": 390,
+      "width": 390,
+      "broken": []
+    }
+  ],
+  "overviewGeometry": [
+    {
+      "device": "desktop",
+      "reference": {
+        ".p-booking": {
+          "height": 79.5999984741211,
+          "width": 1280,
+          "x": 0,
+          "y": 162
+        },
+        ".p-brand": {
+          "height": 82,
+          "width": 396.9750061035156,
+          "x": 80,
+          "y": 11
+        },
+        ".p-head-top": {
+          "height": 104,
+          "width": 1120,
+          "x": 80,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 640,
+          "width": 1280,
+          "x": 0,
+          "y": 241.6000061035156
+        },
+        ".p-hero-copy": {
+          "height": 275.20001220703125,
+          "width": 543.625,
+          "x": 80,
+          "y": 546.4000244140625
+        },
+        ".p-intro": {
+          "height": 237.6000061035156,
+          "width": 850,
+          "x": 215,
+          "y": 953.6000366210938
+        },
+        ".p-nav": {
+          "height": 58,
+          "width": 1120,
+          "x": 80,
+          "y": 104
+        },
+        ".p-room-grid": {
+          "height": 644.6500244140625,
+          "width": 1120,
+          "x": 80,
+          "y": 2195.8125
+        },
+        ".p-split": {
+          "height": 432.3125,
+          "width": 1120,
+          "x": 80,
+          "y": 1335.2000732421875
+        },
+        ".p-tools": {
+          "height": 48,
+          "width": 350.8500061035156,
+          "x": 849.1500244140625,
+          "y": 28
+        }
+      },
+      "actual": {
+        ".p-booking": {
+          "height": 79.5999984741211,
+          "width": 1280,
+          "x": 0,
+          "y": 162
+        },
+        ".p-brand": {
+          "height": 82,
+          "width": 396.9750061035156,
+          "x": 80,
+          "y": 11
+        },
+        ".p-head-top": {
+          "height": 104,
+          "width": 1120,
+          "x": 80,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 640,
+          "width": 1280,
+          "x": 0,
+          "y": 241.6000061035156
+        },
+        ".p-hero-copy": {
+          "height": 275.20001220703125,
+          "width": 543.625,
+          "x": 80,
+          "y": 546.4000244140625
+        },
+        ".p-intro": {
+          "height": 237.6000061035156,
+          "width": 850,
+          "x": 215,
+          "y": 953.6000366210938
+        },
+        ".p-nav": {
+          "height": 58,
+          "width": 1120,
+          "x": 80,
+          "y": 104
+        },
+        ".p-room-grid": {
+          "height": 644.6500244140625,
+          "width": 1120,
+          "x": 80,
+          "y": 2195.8125
+        },
+        ".p-split": {
+          "height": 432.3125,
+          "width": 1120,
+          "x": 80,
+          "y": 1335.2000732421875
+        },
+        ".p-tools": {
+          "height": 48,
+          "width": 350.8500061035156,
+          "x": 849.1500244140625,
+          "y": 28
+        }
+      }
+    },
+    {
+      "device": "tablet",
+      "reference": {
+        ".p-booking": {
+          "height": 79.5999984741211,
+          "width": 820,
+          "x": 0,
+          "y": 88
+        },
+        ".p-brand": {
+          "height": 64,
+          "width": 262.125,
+          "x": 84,
+          "y": 12
+        },
+        ".p-head-top": {
+          "height": 88,
+          "width": 756,
+          "x": 32,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 520,
+          "width": 820,
+          "x": 0,
+          "y": 167.60000610351562
+        },
+        ".p-hero-copy": {
+          "height": 237.40000915527344,
+          "width": 720,
+          "x": 32,
+          "y": 408.2000122070313
+        },
+        ".p-intro": {
+          "height": 218.40000915527344,
+          "width": 756,
+          "x": 32,
+          "y": 743.6000366210938
+        },
+        ".p-nav": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".p-room-grid": {
+          "height": 542.625,
+          "width": 756,
+          "x": 32,
+          "y": 1846.9000244140625
+        },
+        ".p-split": {
+          "height": 367.8000183105469,
+          "width": 756,
+          "x": 32,
+          "y": 1074
+        },
+        ".p-tools": {
+          "height": 45,
+          "width": 256.2375183105469,
+          "x": 531.7625122070312,
+          "y": 21.5
+        }
+      },
+      "actual": {
+        ".p-booking": {
+          "height": 79.5999984741211,
+          "width": 820,
+          "x": 0,
+          "y": 88
+        },
+        ".p-brand": {
+          "height": 64,
+          "width": 262.125,
+          "x": 84,
+          "y": 12
+        },
+        ".p-head-top": {
+          "height": 88,
+          "width": 756,
+          "x": 32,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 520,
+          "width": 820,
+          "x": 0,
+          "y": 167.60000610351562
+        },
+        ".p-hero-copy": {
+          "height": 237.40000915527344,
+          "width": 720,
+          "x": 32,
+          "y": 408.2000122070313
+        },
+        ".p-intro": {
+          "height": 218.40000915527344,
+          "width": 756,
+          "x": 32,
+          "y": 743.6000366210938
+        },
+        ".p-nav": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".p-room-grid": {
+          "height": 542.625,
+          "width": 756,
+          "x": 32,
+          "y": 1846.9000244140625
+        },
+        ".p-split": {
+          "height": 367.8000183105469,
+          "width": 756,
+          "x": 32,
+          "y": 1074
+        },
+        ".p-tools": {
+          "height": 45,
+          "width": 256.2375183105469,
+          "x": 531.7625122070312,
+          "y": 21.5
+        }
+      }
+    },
+    {
+      "device": "mobile",
+      "reference": {
+        ".p-booking": {
+          "height": 135.35000610351562,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 80
+        },
+        ".p-brand": {
+          "height": 52,
+          "width": 124,
+          "x": 54,
+          "y": 14
+        },
+        ".p-head-top": {
+          "height": 80,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 493.7000122070313,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 215.3500061035156
+        },
+        ".p-hero-copy": {
+          "height": 274.1000061035156,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 434.9500122070313
+        },
+        ".p-intro": {
+          "height": 253.6000061035156,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 753.0499877929688
+        },
+        ".p-nav": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".p-room-grid": {
+          "height": 994.4000244140624,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 2008.4000244140625
+        },
+        ".p-split": {
+          "height": 555.1500244140625,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 1094.6500244140625
+        },
+        ".p-tools": {
+          "height": 38,
+          "width": 128,
+          "x": 242.40000915527344,
+          "y": 21
+        }
+      },
+      "actual": {
+        ".p-booking": {
+          "height": 135.35000610351562,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 80
+        },
+        ".p-brand": {
+          "height": 52,
+          "width": 124,
+          "x": 54,
+          "y": 14
+        },
+        ".p-head-top": {
+          "height": 80,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 0
+        },
+        ".p-hero": {
+          "height": 493.7000122070313,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 215.3500061035156
+        },
+        ".p-hero-copy": {
+          "height": 274.1000061035156,
+          "width": 390.3999938964844,
+          "x": 0,
+          "y": 434.9500122070313
+        },
+        ".p-intro": {
+          "height": 253.6000061035156,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 753.0499877929688
+        },
+        ".p-nav": {
+          "height": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".p-room-grid": {
+          "height": 994.4000244140624,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 2008.4000244140625
+        },
+        ".p-split": {
+          "height": 555.1500244140625,
+          "width": 350.3999938964844,
+          "x": 20,
+          "y": 1094.6500244140625
+        },
+        ".p-tools": {
+          "height": 38,
+          "width": 128,
+          "x": 242.40000915527344,
+          "y": 21
+        }
+      }
+    }
+  ]
+}
