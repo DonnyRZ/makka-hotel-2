@@ -1,0 +1,26 @@
+#block-search,
+#block-search * {
+    box-sizing: border-box;
+}
+
+#block-search {
+    background: #FFFFFF;
+    border-width: 1px 0 1px 0;
+    border-style: solid;
+    border-color: #E7DCD0;
+}
+
+.be-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+#booking,
+.p-stay-panel {
+    display: none !important;
+}
+
+.be-booking-btn {
+    margin-top: 30px;
+}
