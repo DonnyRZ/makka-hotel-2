@@ -8,7 +8,9 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>',
 for(const locale of t.locales){
  const home=t.localizeMarkup(news.renderContentPage('overview',locale),locale);
  const highlight=home.match(/<section class="p-section rooftop-project"[\s\S]*?<\/section>/)?.[0];
- assert.ok(highlight && home.includes('</section>'+highlight) && home.indexOf('data-hero>')<home.indexOf(highlight) && home.indexOf(highlight)<home.indexOf('p-intro'),locale+': rooftop follows hero before intro');
+ assert.ok(highlight,locale+': rooftop highlight exists');
+ const intro=home.indexOf('class="p-intro"');
+ assert.ok(intro>home.indexOf('data-hero>') && home.startsWith('</section>'+highlight+'<section class="p-amenities ',home.indexOf('</section>',intro)),locale+': rooftop immediately follows welcome and precedes amenities');
  assert.ok(highlight.includes('Rooftop for top people') && highlight.includes('href="/'+locale+'/7oz-espresso"'));
  assert.equal(highlight.includes('Coming soon · New project by EGI'),locale==='en');
  assert.equal((highlight.match(/data-lightbox-src/g)||[]).length,2);
