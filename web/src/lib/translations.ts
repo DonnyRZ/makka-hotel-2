@@ -8,6 +8,9 @@ export function isLocale(value: string): value is Locale { return locales.includ
 // Each phrase is shared with the authored visual layouts. Text is localized separately
 // from markup, so translated copy cannot change route, style or image attributes.
 const entries: [string, string, string, string][] = [
+ ["Coming soon · New project by EGI","Segera hadir · Proyek baru dari EGI","Скоро · Новый проект EGI","Tez kunda · EGI kompaniyasining yangi loyihasi"],
+ ["Evening dining on the 7oz Espresso terrace","Makan malam di teras 7oz Espresso","Ужин на террасе 7oz Espresso","7oz Espresso terassasida kechki ovqat"],
+ ["Three guests on the rooftop at night","Tiga tamu di rooftop pada malam hari","Три гостя на крыше вечером","Kechqurun tomdagi terassada uch mehmon"],
  ["Overview","Ikhtisar","Обзор","Umumiy maʼlumot"],
  ["Suites & Rooms","Suite & Kamar","Номера и люксы","Xonalar va lyukslar"],
  ["Cafe & Dining","Kafe & Restoran","Кафе и рестораны","Kafe va restoranlar"],

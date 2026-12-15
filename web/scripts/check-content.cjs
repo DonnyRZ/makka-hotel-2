@@ -6,6 +6,16 @@ const t=load('src/lib/translations.ts'),p=load('src/lib/pageTemplates.ts');
 const news=load('src/lib/newsPages.ts'),legacy=load('src/lib/legacyNews.ts');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const locale of t.locales){
+ const home=t.localizeMarkup(news.renderContentPage('overview',locale),locale);
+ const highlight=home.match(/<section class="p-section rooftop-project"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(highlight && home.includes('</section>'+highlight) && home.indexOf('data-hero>')<home.indexOf(highlight) && home.indexOf(highlight)<home.indexOf('p-intro'),locale+': rooftop follows hero before intro');
+ assert.ok(highlight.includes('Rooftop for top people') && highlight.includes('href="/'+locale+'/7oz-espresso"'));
+ assert.equal(highlight.includes('Coming soon · New project by EGI'),locale==='en');
+ assert.equal((highlight.match(/data-lightbox-src/g)||[]).length,2);
+ for(const name of ['terrace','group'])for(const suffix of ['-960','','-4k']){
+  const url='/images/rooftop-project/'+name+suffix+'.webp';
+  assert.ok(highlight.includes(url) && fs.existsSync(path.join(project,'public',url)),url);
+ }
  for(const pageId of p.PAGE_IDS){
   const markup=t.localizeMarkup(p.renderPage(pageId,locale),locale);
   assert.ok(markup.includes(`href="/${locale}`),`${pageId}/${locale}: localized routes`);
