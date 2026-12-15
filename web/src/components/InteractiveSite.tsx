@@ -3,6 +3,7 @@
 import {memo,useEffect,useRef,useState,useCallback,type RefObject} from 'react';
 import {registerVisitor,fetchVisitorMetrics,fetchDownloadMetrics,fetchGeographicBreakdown,trackProfileDownload} from '@/lib/siteMetrics';
 import {translate,isLocale} from '@/lib/translations';
+import {BeSearchForm} from "@/components/be-forms/BeSearchForm";
 
 type DialogContent={kind:'photo';photos:{src:string;alt:string}[];index:number}|{kind:'video';src:string;title:string;role?:string;poster?:string}|{kind:'soonest';title:string}|{kind:'geography';title:string;data:Awaited<ReturnType<typeof fetchGeographicBreakdown>>}|{kind:'accessibility'};
 const words:Record<string,Record<string,string>>={en:{close:'Close',next:'Next photo',previous:'Previous photo',soonest:'Soonest',accessibility:'Accessibility',larger:'Larger text',contrast:'High contrast',visitors:'Profile visitors',downloads:'Profile downloads',cities:'Cities',regions:'Regions',countries:'Countries',unknown:'Unclassified',unavailable:'Soonest'},id:{close:'Tutup',next:'Foto berikutnya',previous:'Foto sebelumnya',soonest:'Soonest',accessibility:'Aksesibilitas',larger:'Teks lebih besar',contrast:'Kontras tinggi',visitors:'Pengunjung profil',downloads:'Unduhan profil',cities:'Kota',regions:'Wilayah',countries:'Negara',unknown:'Belum terklasifikasi',unavailable:'Soonest'},ru:{close:'Закрыть',next:'Следующее фото',previous:'Предыдущее фото',soonest:'Soonest',accessibility:'Доступность',larger:'Крупный текст',contrast:'Высокий контраст',visitors:'Посещения профиля',downloads:'Загрузки профиля',cities:'Города',regions:'Регионы',countries:'Страны',unknown:'Не определено',unavailable:'Soonest'},uz:{close:'Yopish',next:'Keyingi surat',previous:'Oldingi surat',soonest:'Soonest',accessibility:'Qulaylik',larger:'Kattaroq matn',contrast:'Yuqori kontrast',visitors:'Profil tashriflari',downloads:'Profil yuklamalari',cities:'Shaharlar',regions:'Hududlar',countries:'Davlatlar',unknown:'Aniqlanmagan',unavailable:'Soonest'}};
@@ -11,8 +12,20 @@ const imageCandidates=(src:string)=>src.startsWith('/images/')&&src.endsWith('.w
 
 // This surface owns the progressively enhanced DOM. Dialog state must never
 // reinsert the initial HTML and discard fetched counters or child listeners.
-const PageSurface=memo(function PageSurface({markup,rootRef}:{markup:string;rootRef:RefObject<HTMLDivElement|null>}){
- return <div ref={rootRef} dangerouslySetInnerHTML={{__html:markup}}/>;
+const PageSurface = memo(function PageSurface({ markup, rootRef }: { markup: string; rootRef: RefObject<HTMLDivElement | null> }) {
+ const parts = markup.split('</header>');
+ if (parts.length < 2) {
+  return <div ref={rootRef} dangerouslySetInnerHTML={{ __html: markup }} />;
+ }
+ const before = parts[0] + '</header>';
+ const after = parts.slice(1).join('</header>');
+ return (
+  <div ref={rootRef}>
+   <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: before }} />
+   <BeSearchForm />
+   <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: after }} />
+  </div>
+ );
 });
 
 export function InteractiveSite({markup,locale,pageId}:{markup:string;locale:string;pageId:string}){
@@ -36,6 +49,16 @@ export function InteractiveSite({markup,locale,pageId}:{markup:string;locale:str
  useEffect(()=>{
   const element=root.current;if(!element)return;
   const localeText=words[locale]||words.en;
+  element.querySelectorAll('a, button').forEach(node => {
+   const text = (node.textContent || '').toLowerCase();
+   if (text.includes('book') || text.includes('pesan') || text.includes('забронировать') || text.includes('band qilish') || text.includes('avail') || text.includes('ketersediaan') || text.includes('наличие') || text.includes('tekshirish')) {
+    if (node.getAttribute('href') === '#soonest' || node.getAttribute('href') === '#booking' || node.hasAttribute('data-soonest')) {
+     node.setAttribute('href', 'javascript:void(0)');
+     node.setAttribute('data-be-booking-open', 'true');
+     node.removeAttribute('data-soonest');
+    }
+   }
+  });
   try{if(localStorage.getItem('mecca-theme')==='dark')document.documentElement.dataset.mkTheme='dark';if(localStorage.getItem('mecca-large-text')==='true')document.documentElement.dataset.largeText='true';if(localStorage.getItem('mecca-high-contrast')==='true')document.documentElement.dataset.highContrast='true';}catch{}
   const syncBrand=()=>{const dark=document.documentElement.dataset.mkTheme==='dark';element.querySelectorAll('[data-theme-toggle]').forEach(button=>button.setAttribute('aria-pressed',String(dark)));element.querySelectorAll<HTMLImageElement>('.p-brand img,.p-footer-logo').forEach(image=>{image.src=dark?'/images/logo-dark.png':'/images/logo.png';});};
   syncBrand();

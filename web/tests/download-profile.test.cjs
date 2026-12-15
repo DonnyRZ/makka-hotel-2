@@ -26,7 +26,7 @@ async function mount(options={}){
  const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const metrics={registerVisitor:async()=>({viewEvents:321}),fetchVisitorMetrics:async()=>({viewEvents:321}),fetchDownloadMetrics:()=>options.initialMetrics||Promise.resolve({downloadEvents:9}),fetchGeographicBreakdown:async()=>null,trackProfileDownload:async()=>{tracked.push('download');if(options.track)return options.track();const result={downloadEvents:9+tracked.length};dom.window.dispatchEvent(new dom.window.CustomEvent('mecca:profile-download',{detail:result}));return result;}};
  const module={exports:{}};
- const load=id=>id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
+ const load=id=>id==='@/components/be-forms/BeSearchForm'?{BeSearchForm:()=>null}:id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
  new Function('module','exports','require',compiled)(module,module.exports,load);
  const markup='<strong data-metric="visitors">—</strong><strong data-metric="downloads">—</strong><a id="download" href="/docs/mecca-hotel-profile.pdf" download="Mecca-Hotel-Profile.pdf" data-profile-download>Download profile</a><a id="download-again" href="/docs/mecca-hotel-profile.pdf" data-profile-download>Download profile</a>';
  const app=createRoot(dom.window.document.querySelector('#app'));

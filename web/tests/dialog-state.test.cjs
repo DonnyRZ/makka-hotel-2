@@ -19,10 +19,10 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
  let registrationCalls=0;
  const metrics={registerVisitor:async()=>{registrationCalls++;return{viewEvents:321};},fetchVisitorMetrics:async()=>({viewEvents:321}),fetchDownloadMetrics:async()=>({downloadEvents:9}),fetchGeographicBreakdown:async()=>geography};
  const module={exports:{}};
- const load=id=>id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
+ const load=id=>id==='@/components/be-forms/BeSearchForm'?{BeSearchForm:()=>null}:id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
  new Function('module','exports','require',compiled)(module,module.exports,load);
  const {InteractiveSite}=module.exports;
- const markup='<a class="p-brand"><img src="/images/logo.png"></a><button data-theme-toggle>Theme</button><strong data-metric="visitors">—</strong><strong data-metric="downloads">—</strong><a data-soonest href="#soonest">Book a stay</a><div data-hero><img data-hero-image src="/images/facade.webp">'+[0,1,2,3,4].map(i=>`<button data-hero-index="${i}">${i}</button>`).join('')+'<small data-hero-count>01 / 05</small><button data-hero-pause>Pause</button></div><div><img id="room-main-image" src="/images/room-front.webp"><button data-select-image="/images/room-tv.webp" data-image-target="#room-main-image"><img src="/images/room-tv.webp"></button></div>';
+ const markup='<a class="p-brand"><img src="/images/logo.png"></a><button data-theme-toggle>Theme</button><strong data-metric="visitors">—</strong><strong data-metric="downloads">—</strong><a data-soonest href="#soonest">Book a stay</a><a data-soonest href="#soonest">Read more</a><div data-hero><img data-hero-image src="/images/facade.webp">'+[0,1,2,3,4].map(i=>`<button data-hero-index="${i}">${i}</button>`).join('')+'<small data-hero-count>01 / 05</small><button data-hero-pause>Pause</button></div><div><img id="room-main-image" src="/images/room-front.webp"><button data-select-image="/images/room-tv.webp" data-image-target="#room-main-image"><img src="/images/room-tv.webp"></button></div>';
  const app=createRoot(dom.window.document.querySelector('#app'));
  const find=selector=>dom.window.document.querySelector(selector);
  const click=async selector=>{await React.act(async()=>find(selector).click());};
@@ -52,6 +52,8 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
   await click('[data-metric="downloads"]');
   await React.act(async()=>find('dialog').dispatchEvent(new dom.window.Event('cancel',{bubbles:true,cancelable:true})));
   assert.equal(find('dialog').open,false,'Escape closes the dialog');
+  assert.equal(find('[data-be-booking-open]').textContent,'Book a stay');
+  assert.equal(find('[data-soonest]').textContent,'Read more');
   await click('[data-soonest]');
   await click('.site-dialog-close');
   assert.equal(find('[data-metric="visitors"]').textContent,'321');

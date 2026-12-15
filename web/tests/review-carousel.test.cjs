@@ -28,7 +28,7 @@ async function mount(){
  const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  let registrations=0;
  const metrics={registerVisitor:async()=>{registrations++;return{viewEvents:321};},fetchVisitorMetrics:async()=>({viewEvents:321}),fetchDownloadMetrics:async()=>({downloadEvents:9}),fetchGeographicBreakdown:async()=>null,trackProfileDownload:async()=>{throw new Error('A review must never register a profile download');}};
- const module={exports:{}};const load=id=>id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
+ const module={exports:{}};const load=id=>id==='@/components/be-forms/BeSearchForm'?{BeSearchForm:()=>null}:id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
  new Function('module','exports','require',compiled)(module,module.exports,load);
  const markup='<strong data-metric="visitors">—</strong><video id="background-film" muted></video><div data-review-carousel><div data-review-viewport><div data-review-track data-carousel="reviews"><article data-review-item><button id="guest" data-review-video="/videos/guest-fixture.mp4" data-review-title="Test guest" data-review-role="Guest" data-review-poster="/images/fixture.webp">Play guest video</button></article><article data-review-item><button id="pending" data-soonest>Soonest</button></article><article data-review-item><button data-soonest>Soonest</button></article></div></div><button data-carousel-prev="reviews">Previous</button><button data-carousel-next="reviews">Next</button></div>';
  const app=createRoot(dom.window.document.querySelector('#app'));
