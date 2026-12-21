@@ -7,7 +7,12 @@ import {BeSearchForm} from "@/components/be-forms/BeSearchForm";
 
 type DialogContent={kind:'photo';photos:{src:string;alt:string}[];index:number}|{kind:'video';src:string;title:string;role?:string;poster?:string}|{kind:'soonest';title:string}|{kind:'geography';title:string;data:Awaited<ReturnType<typeof fetchGeographicBreakdown>>}|{kind:'accessibility'};
 const words:Record<string,Record<string,string>>={en:{close:'Close',next:'Next photo',previous:'Previous photo',soonest:'Soonest',accessibility:'Accessibility',larger:'Larger text',contrast:'High contrast',visitors:'Profile visitors',downloads:'Profile downloads',cities:'Cities',regions:'Regions',countries:'Countries',unknown:'Unclassified',unavailable:'Soonest'},id:{close:'Tutup',next:'Foto berikutnya',previous:'Foto sebelumnya',soonest:'Soonest',accessibility:'Aksesibilitas',larger:'Teks lebih besar',contrast:'Kontras tinggi',visitors:'Pengunjung profil',downloads:'Unduhan profil',cities:'Kota',regions:'Wilayah',countries:'Negara',unknown:'Belum terklasifikasi',unavailable:'Soonest'},ru:{close:'Закрыть',next:'Следующее фото',previous:'Предыдущее фото',soonest:'Soonest',accessibility:'Доступность',larger:'Крупный текст',contrast:'Высокий контраст',visitors:'Посещения профиля',downloads:'Загрузки профиля',cities:'Города',regions:'Регионы',countries:'Страны',unknown:'Не определено',unavailable:'Soonest'},uz:{close:'Yopish',next:'Keyingi surat',previous:'Oldingi surat',soonest:'Soonest',accessibility:'Qulaylik',larger:'Kattaroq matn',contrast:'Yuqori kontrast',visitors:'Profil tashriflari',downloads:'Profil yuklamalari',cities:'Shaharlar',regions:'Hududlar',countries:'Davlatlar',unknown:'Aniqlanmagan',unavailable:'Soonest'}};
-const heroPhotos=['facade','hero-room','dining',null,'terrace'].map((name,i)=>name===null?null:({src:`/images/${name}.webp`,alt:['Mecca Hotel exterior','Mecca Hotel room','Saji Nusantara','7oz Espresso rooftop','Mecca Hotel terrace'][i]}));
+const heroPhotos = [
+ {src:'/images/facade.webp',alt:'Mecca Hotel exterior'},
+ {src:'/images/hero-room.webp',alt:'Mecca Hotel room'},
+ {src:'/images/dining.webp',alt:'Saji Nusantara'},
+ {src:'/images/terrace.webp',alt:'Mecca Hotel terrace'},
+];
 const imageCandidates=(src:string)=>src.startsWith('/images/')&&src.endsWith('.webp')?`${src.replace('.webp','-960.webp')} 960w, ${src} 1920w, ${src.replace('.webp','-4k.webp')} 3840w`:undefined;
 
 // This surface owns the progressively enhanced DOM. Dialog state must never
@@ -122,17 +127,12 @@ export function InteractiveSite({markup,locale,pageId}:{markup:string;locale:str
   const image=hero.querySelector<HTMLImageElement>('[data-hero-image]')||hero.querySelector('img');if(!image)return;
   const buttons=[...hero.querySelectorAll<HTMLButtonElement>('[data-hero-index]')],pause=hero.querySelector<HTMLButtonElement>('[data-hero-pause]');
   let index=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false;
-  const pending=hero.querySelector<HTMLElement>('[data-hero-pending]');
   const sync=()=>{
    const photo=heroPhotos[index];
-   image.hidden=!photo;
-   if(pending)pending.hidden=!!photo;
-   if(photo){
-    image.srcset=imageCandidates(photo.src)||'';
-    image.sizes='100vw';
-    image.src=photo.src;
-    image.alt=translate(photo.alt,isLocale(locale)?locale:'en');
-   }
+   image.srcset=imageCandidates(photo.src)||'';
+   image.sizes='100vw';
+   image.src=photo.src;
+   image.alt=translate(photo.alt,isLocale(locale)?locale:'en');
    buttons.forEach((button,i)=>{button.setAttribute('aria-current',String(i===index));button.setAttribute('aria-pressed',String(i===index));button.classList.toggle('active',i===index);});const count=hero.querySelector('[data-hero-count]')||hero.querySelector('.p-slider-controls small');if(count)count.textContent=`${String(index+1).padStart(2,'0')} / ${String(heroPhotos.length).padStart(2,'0')}`;if(pause){pause.setAttribute('aria-label',translate(paused?'Play slideshow':'Pause slideshow',isLocale(locale)?locale:'en'));pause.setAttribute('aria-pressed',String(paused));pause.classList.toggle('is-paused',paused);}};
   const select=(e:Event)=>{index=Number((e.currentTarget as HTMLElement).dataset.heroIndex)||0;sync();};buttons.forEach(b=>b.addEventListener('click',select));
   const toggle=()=>{paused=!paused;sync();};pause?.addEventListener('click',toggle);

@@ -22,7 +22,7 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
  const load=id=>id==='@/components/be-forms/BeSearchForm'?{BeSearchForm:()=>null}:id==='@/lib/siteMetrics'?metrics:id==='@/lib/translations'?{isLocale:()=>true,translate:text=>text}:require(id);
  new Function('module','exports','require',compiled)(module,module.exports,load);
  const {InteractiveSite}=module.exports;
- const markup='<a class="p-brand"><img src="/images/logo.png"></a><button data-theme-toggle>Theme</button><strong data-metric="visitors">—</strong><strong data-metric="downloads">—</strong><a data-soonest href="#soonest">Book a stay</a><a data-soonest href="#soonest">Read more</a><div data-hero><div data-hero-pending hidden>Soonest</div><img data-hero-image src="/images/facade.webp">'+[0,1,2,3,4].map(i=>`<button data-hero-index="${i}">${i}</button>`).join('')+'<small data-hero-count>01 / 05</small><button data-hero-pause>Pause</button></div><div><img id="room-main-image" src="/images/room-front.webp"><button data-select-image="/images/room-tv.webp" data-image-target="#room-main-image"><img src="/images/room-tv.webp"></button></div>';
+ const markup='<a class="p-brand"><img src="/images/logo.png"></a><button data-theme-toggle>Theme</button><strong data-metric="visitors">—</strong><strong data-metric="downloads">—</strong><a data-soonest href="#soonest">Book a stay</a><a data-soonest href="#soonest">Read more</a><div data-hero><img data-hero-image src="/images/facade.webp">'+[0,1,2,3].map(i=>`<button data-hero-index="${i}">${i}</button>`).join('')+'<small data-hero-count>01 / 04</small><button data-hero-pause>Pause</button></div><div><img id="room-main-image" src="/images/room-front.webp"><button data-select-image="/images/room-tv.webp" data-image-target="#room-main-image"><img src="/images/room-tv.webp"></button></div>';
  const app=createRoot(dom.window.document.querySelector('#app'));
  const find=selector=>dom.window.document.querySelector(selector);
  const click=async selector=>{await React.act(async()=>find(selector).click());};
@@ -40,7 +40,7 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
   assert.equal(find('[data-metric="visitors"]').textContent,'321','opening a dialog must retain views');
   assert.equal(find('[data-metric="downloads"]').textContent,'9','opening a dialog must retain downloads');
   assert.equal(find('[data-metric="visitors"]'),visitorNode,'dialog state must not replace enhanced page DOM');
-  assert.equal(find('[data-hero-count]').textContent,'03 / 05');
+  assert.equal(find('[data-hero-count]').textContent,'03 / 04');
   assert.equal(find('#room-main-image').getAttribute('src'),'/images/room-tv.webp');
   assert.equal(find('.p-brand img').getAttribute('src'),'/images/logo-dark.png','dialog must retain the readable night logo');
   await click('.site-dialog-close');
@@ -48,9 +48,8 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
   assert.equal(find('[data-metric="visitors"]').textContent,'321');
   assert.equal(find('[data-hero-index="2"]'),heroNode);
   await click('[data-hero-index="3"]');
-  assert.equal(find('[data-hero-pending]').hidden,false);
-  assert.equal(find('[data-hero-image]').hidden,true);
-  assert.equal(find('[data-hero-count]').textContent,'04 / 05','slideshow listeners must remain connected');
+  assert.equal(find('[data-hero-image]').getAttribute('src'),'/images/terrace.webp');
+  assert.equal(find('[data-hero-count]').textContent,'04 / 04','slideshow listeners must remain connected');
   await click('[data-metric="downloads"]');
   await React.act(async()=>find('dialog').dispatchEvent(new dom.window.Event('cancel',{bubbles:true,cancelable:true})));
   assert.equal(find('dialog').open,false,'Escape closes the dialog');
@@ -60,11 +59,9 @@ test('opening and closing dialogs preserves fetched metrics, selected photos and
   await click('.site-dialog-close');
   assert.equal(find('[data-metric="visitors"]').textContent,'321');
   assert.equal(find('[data-metric="downloads"]').textContent,'9');
-  await click('[data-hero-index="4"]');
-  assert.equal(find('[data-hero-pending]').hidden,true);
-  assert.equal(find('[data-hero-image]').hidden,false);
-  assert.equal(find('[data-hero-image]').getAttribute('src'),'/images/terrace.webp');
-  assert.equal(find('[data-hero-count]').textContent,'05 / 05');
+  await click('[data-hero-index="0"]');
+  assert.equal(find('[data-hero-image]').getAttribute('src'),'/images/facade.webp');
+  assert.equal(find('[data-hero-count]').textContent,'01 / 04');
   await click('[data-theme-toggle]');
   assert.equal(find('.p-brand img').getAttribute('src'),'/images/logo.png');
   assert.equal(registrationCalls,1,'dialog actions must not register additional visits');

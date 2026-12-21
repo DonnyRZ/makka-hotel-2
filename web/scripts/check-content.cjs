@@ -20,7 +20,13 @@ for(const locale of t.locales){
  }
  assert.ok(highlight.includes('/images/rooftop-project/egi.jpg'));
  assert.ok(home.includes('Standard Room') && home.includes('Deluxe Room with Balcony'));
- assert.ok(home.includes('data-hero-pending') && home.includes('pending-category'));
+ const hero=home.match(/<section class="p-hero"[^]*?<\/section>/)[0];
+ assert.equal((hero.match(/data-hero-index=/g)||[]).length,4);
+ assert.ok(hero.includes('01 / 04'));
+ assert.doesNotMatch(hero,/7oz|Soonest|data-hero-pending/i);
+ assert.match(home,/<a class="p-category" href="[^"]+\/cafe-and-dining"><img [^>]*src="\/images\/dining.webp"/);
+ assert.match(home,/<a class="p-map-frame" href="https:\/\/maps.app.goo.gl\/YgYg5Fvig1WbzgfN6"[^>]+><img [^>]*src="\/images\/facade.webp"/);
+ assert.match(p.renderPage('cafe-and-dining',locale),/<img class="p-wide-image"[^>]*src="\/images\/dining.webp"[^>]*><div class="p-caption"><span>Saji Nusantara<\/span><a [^>]*href="[^"]+\/saji-nusantara"/);
  for(const pageId of p.PAGE_IDS){
   const markup=t.localizeMarkup(p.renderPage(pageId,locale),locale);
   assert.ok(markup.includes(`href="/${locale}`),`${pageId}/${locale}: localized routes`);

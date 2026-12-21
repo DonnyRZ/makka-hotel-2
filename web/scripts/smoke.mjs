@@ -12,8 +12,11 @@ for(const path of ['/images/rooftop-project/egi.jpg','/images/logo-dark.png','/s
 const pdf=await read(base+'/docs/mecca-hotel-profile.pdf');assert.equal(pdf.status,200);assert.match(pdf.headers.get('content-type'),/application\/pdf/);assert.match(pdf.headers.get('content-disposition'),/attachment/);assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
 const overview=await(await read(base+'/en')).text();assert.ok(overview.includes('https://maps.app.goo.gl/YgYg5Fvig1WbzgfN6'));assert.ok(overview.includes('https://www.instagram.com/mecca.hotel?lqvp=MXBmbXl6eGwybXhoMA=='));assert.ok(overview.includes('/images/balcony-room-tv.webp'));assert.ok(overview.includes('/images/facade-starry-night.webp'));
 assert.ok(overview.includes('Deluxe Room with Balcony') && overview.includes('Standard Room'));
-assert.ok(overview.includes('/images/rooftop-project/egi.jpg') && overview.includes('pending-category'));
+assert.ok(overview.includes('/images/rooftop-project/egi.jpg') && !overview.includes('pending-category') && !overview.includes('pending-hero'));
 for(const removed of ['/images/rooftop.webp','/images/rooftop-project/group.webp'])assert.equal((await read(base+removed,{method:'HEAD'})).status,404);
+assert.equal((overview.match(/data-hero-index="/g)||[]).length,4);
+assert.match(overview,/class="p-category" href="\/en\/cafe-and-dining"><img [^>]*src="\/images\/dining.webp"/);
+assert.match(overview,/class="p-map-frame"[^>]*><img [^>]*src="\/images\/facade.webp"/);
 const news=await(await read(base+'/en/news')).text();assert.ok(!news.includes('class="p-subnav"'));
 const stories=await(await read(base+'/en/stories-and-highlights')).text();assert.ok(stories.includes('data-review-carousel'));assert.ok(!stories.includes('r-landscape-video'));
 const sitemap=await(await read(`${base}/sitemap.xml`)).text();assert.equal((sitemap.match(/<loc>/g)||[]).length,44);
