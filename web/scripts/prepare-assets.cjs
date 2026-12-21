@@ -7,7 +7,6 @@ const photos={
  'facade-starry-night':'Profile Section/facade-starry-night-4k.jpg',
  'hero-room':'Hero Section/02-kamar-4k.jpg',
  'dining':'Cafe and Dining/Saji Nusantara/03-dining-4k.jpg',
- 'rooftop':'Cafe and Dining/7oz Espresso/04-seven-oz-espresso-rooftop-4k.jpg',
  'terrace':'Hero Section/05-teras-balkon-4k.jpg',
  'room-front':'rooms/standar/11-kamar-depan-4k.jpg',
  'room-tv':'rooms/standar/13-kamar-tv-4k.jpg',

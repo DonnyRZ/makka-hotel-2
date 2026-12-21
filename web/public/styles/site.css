@@ -1,4 +1,27 @@
 /* Semantic controls keep the exact shapes and spacing of the approved mockup. */
+.p-hero .pending-hero,.p-category .pending-category{
+ background:#223129;color:#fffbf7;
+}
+.pending-hero{
+ height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding-bottom:310px;position:relative;isolation:isolate;
+}
+.pending-hero::before{content:'';position:absolute;inset:0;background:var(--mk-pattern-band) center/296px;opacity:.09;z-index:-1}
+.pending-hero span{font-size:13px;text-transform:uppercase;letter-spacing:.13em}
+.pending-hero strong{font:500 36px var(--mk-display)}
+.p-category .pending-category{--media-ratio:4/3}
+.p-venue-row .pending-venue{--media-ratio:5/4}
+.p-container .pending-wide{--media-ratio:2}
+.p-container .pending-main{height:500px;aspect-ratio:auto}
+.p-subnav:has([data-filter="balcony"]){flex-wrap:wrap}
+@media(max-width:600px){
+ .pending-hero{height:auto;aspect-ratio:16/9;padding:0}
+ .pending-hero strong{font-size:28px}
+ .p-venue-row .pending-venue{order:-1}
+ .p-category .pending-category,.p-venue-row .pending-venue,.p-container .pending-wide,.p-container .pending-main{height:auto;aspect-ratio:16/9}
+ .r-gallery .pending-gallery>span{font-size:16px}
+ .p-subnav:has([data-filter="balcony"]){row-gap:12px}
+}
 .rooftop-project .p-text-link{white-space:nowrap}
 .rooftop-project h2{text-wrap:balance}
 .rooftop-photos{display:grid;grid-template-columns:1.124fr 1fr;gap:clamp(18px,2vw,28px)}

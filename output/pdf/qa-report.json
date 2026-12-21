@@ -15,14 +15,14 @@
   "requiredFacts": {
     "30": true,
     "four-star": true,
-    "Standard": true,
-    "Balcony": true,
+    "Standard Room": true,
+    "Deluxe Room with Balcony": true,
     "Tashkent": true,
     "Saji Nusantara": true,
     "7oz Espresso": true,
     "Lounge Bar - Soonest": true
   },
-  "sha256": "31b280a6caae60f0ce6f81e2945f19e75945078b06a61409c624e72d5c95cf8a",
+  "sha256": "a4035d5b09e6f2bfb08b154da7401fd20332466a5e2f8c90e6dfa1135d9b355a",
   "publicCopyIdentical": true,
-  "visualInspection": "All three latest 80dpi PNGs inspected: body text fits, no overlap or clipping, smooth cover gradient, approved full-landscape photographs, footer and links legible."
+  "visualInspection": "Three pages checked for room names, alignment and image placement. The 7oz Espresso panel now reads Soonest."
 }

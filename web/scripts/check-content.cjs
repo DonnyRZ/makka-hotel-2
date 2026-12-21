@@ -14,15 +14,19 @@ for(const locale of t.locales){
  assert.ok(highlight.includes('Rooftop for top people') && highlight.includes('href="/'+locale+'/7oz-espresso"'));
  assert.equal(highlight.includes('Coming soon · New project by EGI'),locale==='en');
  assert.equal((highlight.match(/data-lightbox-src/g)||[]).length,2);
- for(const name of ['terrace','group'])for(const suffix of ['-960','','-4k']){
+ for(const name of ['terrace'])for(const suffix of ['-960','','-4k']){
   const url='/images/rooftop-project/'+name+suffix+'.webp';
   assert.ok(highlight.includes(url) && fs.existsSync(path.join(project,'public',url)),url);
  }
+ assert.ok(highlight.includes('/images/rooftop-project/egi.jpg'));
+ assert.ok(home.includes('Standard Room') && home.includes('Deluxe Room with Balcony'));
+ assert.ok(home.includes('data-hero-pending') && home.includes('pending-category'));
  for(const pageId of p.PAGE_IDS){
   const markup=t.localizeMarkup(p.renderPage(pageId,locale),locale);
   assert.ok(markup.includes(`href="/${locale}`),`${pageId}/${locale}: localized routes`);
   assert.ok(!markup.includes('__LOCALE__'),`${pageId}/${locale}: no unresolved locale token`);
   assert.ok(!markup.includes('Mecca Hotel mockup'),`${pageId}/${locale}: no mockup title`);
+  assert.doesNotMatch(markup, /Suites (?:&amp;|&) Rooms|\/images\/rooftop(?:-960|-4k)?\.webp|rooftop-project\/group/i);
   assert.ok(!markup.includes('Balkonik'),`${pageId}/${locale}: room name is Balcony`);
   if(locale!=='en'){
    assert.ok(!markup.includes('>Overview<'),`${pageId}/${locale}: navigation translated`);
@@ -53,7 +57,10 @@ assert.ok(p.renderPage('balcony-room').includes('/images/balcony-room-tv.webp'),
 assert.ok(!p.renderPage('standard-room').includes('/images/balcony-room-tv.webp'),'Standard retains original photograph');
 const gallery=p.renderPage('gallery','en');
 const galleryPhotos=[...gallery.matchAll(/data-gallery-source="([^"]+)"/g)].map(m=>m[1]);
-if(galleryPhotos.length){assert.equal(galleryPhotos.length,6);assert.equal(new Set(galleryPhotos).size,6);}
+if(galleryPhotos.length){assert.equal(galleryPhotos.length,5);assert.equal(new Set(galleryPhotos).size,5);}
+assert.ok(gallery.includes('pending-gallery'));
+assert.ok(p.renderPage('7oz-espresso').includes('pending-main'));
+assert.ok(p.renderPage('cafe-and-dining').includes('pending-venue'));
 const assets=JSON.parse(fs.readFileSync(path.join(project,'public/images/asset-manifest.json'),'utf8'));
 for(const asset of assets){assert.equal(asset.width,1920);assert.ok(asset.width>asset.height);assert.ok(fs.existsSync(path.join(project,'public',asset.url)));if(asset.highResUrl){assert.equal(asset.highResWidth,3840);assert.equal(asset.highResHeight,2160);assert.ok(fs.existsSync(path.join(project,'public',asset.highResUrl)));}}
 console.log(`Content verified: ${p.PAGE_IDS.length*t.locales.length} localized page renders, Soonest labels, unique gallery and ${assets.length} landscape image assets.`);

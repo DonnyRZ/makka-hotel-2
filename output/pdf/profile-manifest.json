@@ -12,11 +12,11 @@
   "verifiedFacts": [
     "30 rooms",
     "Four-star Class Rating",
-    "Standard and Balcony room types",
+    "Standard Room",
+    "Deluxe Room with Balcony",
     "Tashkent, Uzbekistan",
     "Saji Nusantara Restaurant",
-    "7oz Espresso",
-    "Lounge Bar photography unavailable: Soonest"
+    "7oz Espresso and Lounge Bar photography unavailable: Soonest"
   ],
   "officialLinks": {
     "website": "https://mecca-hotel.com",
@@ -29,7 +29,6 @@
     "logo-dark.png": "web\\public\\images\\logo-dark.png",
     "room-front-4k.webp": "web\\public\\images\\room-front-4k.webp",
     "dining-4k.webp": "web\\public\\images\\dining-4k.webp",
-    "rooftop-4k.webp": "web\\public\\images\\rooftop-4k.webp",
     "balcony-room-tv-4k.webp": "web\\public\\images\\balcony-room-tv-4k.webp"
   },
   "fonts": {

@@ -1,6 +1,6 @@
 # Mecca Hotel profile
 
-The downloadable three-page hotel profile follows the Hadith summary's actual visual language: landscape 1440 x 810 pt, deep navy, gold hairline frames and ornaments, serif display headings, light sans-serif body text, and large hotel photographs. It uses Mecca branding and the latest approved Balcony room photograph.
+The downloadable three-page hotel profile follows the Hadith summary's actual visual language: landscape 1440 x 810 pt, deep navy, gold hairline frames and ornaments, serif display headings, light sans-serif body text, and large hotel photographs. It uses Mecca branding and the latest approved Deluxe Room with Balcony room photograph.
 
 ## Deliverables
 
@@ -25,7 +25,7 @@ Run commands from the `makka-hotel-2` directory. The generator embeds Georgia an
 
 ## Content
 
-Only confirmed Mecca facts are included: 30 rooms, four-star class rating, Standard and Balcony room types, Tashkent in Uzbekistan, Saji Nusantara Restaurant, 7oz Espresso, and Lounge Bar's unavailable photography marked Soonest. Official website, Instagram and the corrected Maps shortlink are embedded as clickable annotations; the QR code contains the same corrected Maps shortlink. No unconfirmed telephone number, email address, room area, land size, event capacity or wellness facilities are invented.
+Only confirmed Mecca facts are included: 30 rooms, four-star class rating, Standard Room and Deluxe Room with Balcony, Tashkent in Uzbekistan, Saji Nusantara Restaurant, 7oz Espresso, and Soonest placeholders for 7oz Espresso and Lounge Bar photography. Official website, Instagram and the corrected Maps shortlink are embedded as clickable annotations; the QR code contains the same corrected Maps shortlink. No unconfirmed telephone number, email address, room area, land size, event capacity or wellness facilities are invented.
 
 ## Inspection
 

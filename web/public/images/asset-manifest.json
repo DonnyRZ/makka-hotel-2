@@ -36,18 +36,6 @@
     "highResBytes": 928298
   },
   {
-    "name": "rooftop",
-    "source": "assets/Cafe and Dining/7oz Espresso/04-seven-oz-espresso-rooftop-4k.jpg",
-    "url": "/images/rooftop.webp",
-    "width": 1920,
-    "height": 1080,
-    "bytes": 319712,
-    "highResUrl": "/images/rooftop-4k.webp",
-    "highResWidth": 3840,
-    "highResHeight": 2160,
-    "highResBytes": 733082
-  },
-  {
     "name": "terrace",
     "source": "assets/Hero Section/05-teras-balkon-4k.jpg",
     "url": "/images/terrace.webp",

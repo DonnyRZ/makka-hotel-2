@@ -290,7 +290,7 @@ def page_one(c):
     text(c,"in Tashkent.",60,595,49,"Title",WHITE)
     text(c,"Mecca Hotel",60,532,51,"TitleItalic",GOLD)
     ornament(c,60,493,74)
-    paragraph(c,"Mecca Hotel is a four-star, 30-room hotel in Tashkent, Uzbekistan, with Standard and Balcony accommodation.",60,448,388,19,28)
+    paragraph(c,"Mecca Hotel welcomes you to Tashkent, Uzbekistan, with 30 guest rooms and four-star hospitality.",60,448,388,19,28)
     paragraph(c,"Discover welcoming guest rooms, Saji Nusantara Restaurant and the rooftop setting of 7oz Espresso.",60,321,388,19,28)
     text(c,"A warm welcome.",60,169,24,"TitleItalic",GOLD)
     text(c,"A memorable stay.",60,136,24,"TitleItalic",GOLD)
@@ -309,7 +309,7 @@ def page_one(c):
     pin_icon(c,cx[3],246);centered(c,"Tashkent",cx[3],210,29,"Title",WHITE);centered(c,"Uzbekistan",cx[3],185,15,"BodyMedium",GOLD)
     rule(c,509,154,1344,.55)
     tracked(c,"ACCOMMODATION",520,128,10,2.2)
-    text(c,"Standard & Balcony",520,99,22,"Title",WHITE)
+    text(c,"Standard Room & Deluxe Room with Balcony",520,99,17,"Title",WHITE)
     tracked(c,"DINING",927,128,10,2.2)
     text(c,"Saji Nusantara & 7oz Espresso",927,99,20,"Title",WHITE)
     c.showPage()
@@ -319,12 +319,12 @@ def page_two(c):
     base(c,"Stay & Dining",2)
     text(c,"A welcoming",60,675,49,"Title",WHITE)
     text(c,"place to stay.",60,615,49,"TitleItalic",GOLD)
-    paragraph(c,"Thirty guest rooms, with two room types to explore: Standard and Balcony.",60,565,430,19,28)
+    paragraph(c,"Choose from two room types across our 30 guest rooms.",60,565,430,19,28)
     ornament(c,60,476,70)
     tracked(c,"ACCOMMODATION",115,441,13,2.4)
     bed_icon(c,80,436)
-    bullet(c,"Standard",118,405,20)
-    bullet(c,"Balcony",118,376,20)
+    bullet(c,"Standard Room",118,405,20)
+    bullet(c,"Deluxe Room with Balcony",118,376,20)
     paragraph(c,"Warm interiors and carefully prepared spaces to settle into.",60,332,430,18,26)
     rule(c,60,266,500,.65)
     tracked(c,"DINING EXPERIENCE",115,231,13,2.4)
@@ -336,7 +336,10 @@ def page_two(c):
     text(c,"Lounge Bar photography: Soonest",60,82,15,"Body",MUTED)
     image(c,"room-front-4k.webp",570,300,800,450,frame=True)
     image(c,"dining-4k.webp",570,60,392,220.5,frame=True)
-    image(c,"rooftop-4k.webp",978,60,392,220.5,frame=True)
+    panel(c,978,60,392,220.5)
+    tracked(c,"7OZ ESPRESSO",0,196,14,2.4,centered_at=1174)
+    ornament(c,1114,176,120)
+    centered(c,"Soonest",1174,130,32,"TitleItalic",WHITE)
     c.showPage()
 
 
@@ -388,7 +391,7 @@ def build():
         "pages":3,
         "pageSizePoints":[W,H],
         "visualReference":["hadith-hotel-2/web/public/docs/hadith-hotel-profile-summary.pdf","hadith-hotel-2/HADITH HOTEL PROFILE PRESENTATION 09.07.2026.pdf"],
-        "verifiedFacts":["30 rooms","Four-star Class Rating","Standard and Balcony room types","Tashkent, Uzbekistan","Saji Nusantara Restaurant","7oz Espresso","Lounge Bar photography unavailable: Soonest"],
+        "verifiedFacts":["30 rooms","Four-star Class Rating","Standard Room","Deluxe Room with Balcony","Tashkent, Uzbekistan","Saji Nusantara Restaurant","7oz Espresso and Lounge Bar photography unavailable: Soonest"],
         "officialLinks":{"website":SITE,"instagram":INSTAGRAM,"maps":MAPS},
         "contactNote":"No verified local telephone or email was found; none is invented or printed.",
         "imageSources":IMAGE_SOURCES,
